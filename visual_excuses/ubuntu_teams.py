@@ -25,9 +25,19 @@ class UbuntuTeamMapping:
             headers['If-None-Match'] = self.etag.read_text()
             headers['If-Modified-Since'] = formatdate(
                 self.data.stat().st_mtime, usegmt=True)
-        response = requests.get(
-            UBUNTU_TEAMS_MAPPING_URL, timeout=10, stream=True,
-            headers=headers)
+        try:
+            response = requests.get(
+                UBUNTU_TEAMS_MAPPING_URL, timeout=10, stream=True,
+                headers=headers)
+        except requests.RequestException as error:
+            if not self.data.exists():
+                raise
+            print(f"Cannot download {UBUNTU_TEAMS_MAPPING_URL}: {error}."
+                  " Using the cached team mapping.", file=sys.stderr)
+            with self.data.open('r') as source:
+                self.mapping = json.load(source)
+            return
+
         response.raise_for_status()
 
         if response.status_code == 200:

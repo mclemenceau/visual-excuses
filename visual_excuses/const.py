@@ -7,7 +7,7 @@ UBUNTU_EXCUSES_URL = (
 )
 
 UBUNTU_TEAMS_MAPPING_URL = (
-    "http://reqorts.qa.ubuntu.com/reports/m-r-package-team-mapping.json"
+    "https://ubuntu-archive-team.ubuntu.com/package-team-mapping.json"
 )
 
 CACHE_HOME = os.environ.get('XDG_CACHE_HOME', '~/.cache')
