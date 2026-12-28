@@ -44,6 +44,7 @@ def visual_pyvis_excuses(excuses: List[Excuse], teams: UbuntuTeamMapping):
     visual_excuses = Network(
         height="100vh",
         width="100vw",
+        cdn_resources="in_line",
         directed=True,
         filter_menu=True)
 
